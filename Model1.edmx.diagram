@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="58c90a2ba2bc41b1a4b17f02c8fbe6a0" Name="Diagram1">
+        <EntityTypeShape EntityType="Practik04Model.AccessRight" Width="1.5" PointX="7.75" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Practik04Model.Address" Width="1.5" PointX="3" PointY="16.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Practik04Model.CartItem" Width="1.5" PointX="5.25" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Practik04Model.Category" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Practik04Model.Customer" Width="1.5" PointX="0.75" PointY="8.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Practik04Model.Division" Width="1.5" PointX="7.75" PointY="6.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Practik04Model.Employee" Width="1.5" PointX="10" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Practik04Model.Gender" Width="1.5" PointX="1.5" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Practik04Model.LoginHistory" Width="1.5" PointX="12.25" PointY="3.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Practik04Model.Order" Width="1.5" PointX="3" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Practik04Model.OrderItem" Width="1.5" PointX="5.25" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="Practik04Model.Post" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Practik04Model.Product" Width="1.5" PointX="3" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="Practik04Model.ProductPhoto" Width="1.5" PointX="5.25" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Practik04Model.ShoppingCart" Width="1.5" PointX="3" PointY="9.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="Practik04Model.sysdiagrams" Width="1.5" PointX="7.75" PointY="9.125" IsExpanded="true" />
+        <AssociationConnector Association="Practik04Model.FK_Employee_AccessRights" ManuallyRouted="false" />
+        <AssociationConnector Association="Practik04Model.FK_Address_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="Practik04Model.FK_CartItem_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="Practik04Model.FK_CartItem_ShoppingCart" ManuallyRouted="false" />
+        <AssociationConnector Association="Practik04Model.FK_Product_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="Practik04Model.FK_Customer_Gender" ManuallyRouted="false" />
+        <AssociationConnector Association="Practik04Model.FK_ShoppingCart_Customer" ManuallyRouted="false" />
+        <AssociationConnector Association="Practik04Model.FK_Employee_Division" ManuallyRouted="false" />
+        <AssociationConnector Association="Practik04Model.FK_Employee_Post" ManuallyRouted="false" />
+        <AssociationConnector Association="Practik04Model.FK_LoginHistory_Employee" ManuallyRouted="false" />
+        <AssociationConnector Association="Practik04Model.FK_OrderItem_Order" ManuallyRouted="false" />
+        <AssociationConnector Association="Practik04Model.FK_OrderItem_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="Practik04Model.FK_ProductPhoto_Product" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

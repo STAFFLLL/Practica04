@@ -1,0 +1,107 @@
+﻿<Window
+    x:Class="Practica04.Windows.WindowEditEmployee"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Practica04.Windows"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Редактрирование сотрудника"
+    Width="400"
+    Height="600"
+    mc:Ignorable="d">
+    <Grid>
+        <ScrollViewer>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="30" />
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="30" />
+                </Grid.ColumnDefinitions>
+                <Rectangle Grid.ColumnSpan="3" />
+                <StackPanel
+                    Grid.Column="1"
+                    Margin="0,0,0,15"
+                    Orientation="Vertical">
+                    <TextBlock Style="{StaticResource headerText}" Text="Фамилия" />
+                    <TextBox x:Name="RegSurname" />
+                    <TextBlock Style="{StaticResource headerText}" Text="Имя" />
+                    <TextBox x:Name="RegName" />
+                    <TextBlock Style="{StaticResource headerText}" Text="Отчество" />
+                    <TextBox x:Name="RegPatronymic" />
+                    <TextBlock Style="{StaticResource headerText}" Text="Номер телефона" />
+                    <TextBox Name="RegNumberTel" />
+                    <TextBlock Style="{StaticResource headerText}" Text="Серия паспорта" />
+                    <TextBox x:Name="RegPassportSeries" MaxLength="4" />
+                    <TextBlock Style="{StaticResource headerText}" Text="Номер паспорта" />
+                    <TextBox x:Name="RegPassportNumber" MaxLength="6" />
+                    <TextBlock Style="{StaticResource headerText}" Text="Почта" />
+                    <TextBox x:Name="RegEmail" />
+                    <TextBlock Style="{StaticResource headerText}" Text="Пароль" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="RegVisiblePassword" Grid.Column="0" />
+                        <PasswordBox x:Name="RegPassword" Grid.Column="0" />
+                        <Button
+                            x:Name="RegShowPassword"
+                            Width="30"
+                            Height="30px"
+                            HorizontalAlignment="Right"
+                            Click="ShowPassword_Click">
+                            <TextBlock
+                                Width="20"
+                                Height="20px"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="28px"
+                                Foreground="#FF5694F9"
+                                Text="*"
+                                TextAlignment="Center" />
+                        </Button>
+                    </Grid>
+                    <TextBlock Style="{StaticResource headerText}" Text="Логин" />
+                    <TextBox x:Name="RegLogin" />
+                    <TextBlock Style="{StaticResource headerText}" Text="Должность" />
+                    <ComboBox
+                        x:Name="PostsComboBox"
+                        DisplayMemberPath="Title"
+                        ItemsSource="{Binding Post}"
+                        SelectedValuePath="Id"
+                        TextSearch.TextPath="Title" />
+                    <TextBlock Style="{StaticResource headerText}" Text="Подразделение" />
+                    <ComboBox
+                        x:Name="DivisionsComboBox"
+                        DisplayMemberPath="Title"
+                        ItemsSource="{Binding Division}"
+                        SelectedValuePath="Id"
+                        TextSearch.TextPath="Title" />
+                    <Button
+                        x:Name="SetPhotoBUtton"
+                        Margin="0,5,0,0"
+                        Click="SetPhotoBUtton_Click"
+                        Content="Выбрать фотографию" />
+                    <Image x:Name="EmployeeImage" />
+                    <Grid Margin="0,30,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="50" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+                        <Button
+                            x:Name="RegClear"
+                            Grid.Column="0"
+                            Click="RegClear_Click"
+                            Content="Очистить" />
+                        <Button
+                            x:Name="RegSave"
+                            Grid.Column="2"
+                            Click="RegSave_Click"
+                            Content="Сохранить" />
+                    </Grid>
+                </StackPanel>
+
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Window>

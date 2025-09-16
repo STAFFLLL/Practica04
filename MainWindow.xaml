@@ -1,0 +1,146 @@
+﻿<Window x:Class="Practica04.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Practica04"
+        mc:Ignorable="d"
+        Title="Авторизация сотрудников" Height="600" Width="400" ResizeMode="NoResize">
+    <Grid >
+        <TabControl>
+            <TabItem Header="Авторизация">
+                <ScrollViewer>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="30"/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="30"/>
+                        </Grid.ColumnDefinitions>
+                        <Rectangle Grid.ColumnSpan="3"/>
+                        <StackPanel Orientation="Vertical" Grid.Column="1" Margin="0 0 0 15">
+                            <TextBlock Text="Добро пожаловать!" Style="{StaticResource headerText}" FontSize="26px" HorizontalAlignment="Center"/>
+                            <Image x:Name="IconImage" Source="/Icon.ico" Width="100"/>
+                            <TextBlock Style="{StaticResource headerText}" Text="Логин"/>
+                            <TextBox x:Name="AvtLogin"/>
+                            <TextBlock Style="{StaticResource headerText}" Text="Пароль"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="VisiblePassword" Grid.Column="0"/>
+                                <PasswordBox x:Name="PasswordAvt" Grid.Column="0"/>
+                                <Button x:Name="ShowPassword" 
+                                        Height="30px" 
+                                        HorizontalAlignment="Right" Width="30" 
+                                        Click="ShowPassword_Click"
+                                        Margin="0 0 3 0">
+                                    <TextBlock Text="*" 
+                                               HorizontalAlignment="Center" 
+                                               Height="30" Width="20" 
+                                               FontSize="28px" TextAlignment="Center" 
+                                               VerticalAlignment="Center"/>
+                                </Button>
+                            </Grid>
+                            <Grid Margin="0 30 0 0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="50"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="AvtClear" Grid.Column="0" Content="Очистить" Click="AvtClear_Click" />
+                                <Button x:Name="AvtEnter" Grid.Column="2" Content="Войти" KeyboardNavigation.AcceptsReturn="True" Click="AvtEnter_Click"/>
+                            </Grid>
+
+                            <Button Content="Я покупатель" x:Name="GoToCustomerWindow" Click="GoToCustomerWindow_Click" Margin="0 30"/>
+                        </StackPanel>
+
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Регистрация">
+                <ScrollViewer>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="30"/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="30"/>
+                        </Grid.ColumnDefinitions>
+                        <Rectangle Grid.ColumnSpan="3"/>
+                        <StackPanel Orientation="Vertical" Grid.Column="1" Margin="0 0 0 15">
+                            <TextBlock Text="Добро пожаловать!" Style="{StaticResource headerText}" FontSize="26px" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Для того чтобы зарегистрироваться заполните поля ниже" 
+                                       TextWrapping="Wrap" 
+                                       Style="{StaticResource headerText}" 
+                                       FontSize="16px" 
+                                       TextAlignment="Center" 
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Style="{StaticResource headerText}" Text="Фамилия"/>
+                            <TextBox x:Name="RegSurname"/>
+                            <TextBlock Style="{StaticResource headerText}" Text="Имя"/>
+                            <TextBox x:Name="RegName"/>
+                            <TextBlock Style="{StaticResource headerText}" Text="Отчество"/>
+                            <TextBox x:Name="RegPatronymic"/>
+                            <TextBlock Style="{StaticResource headerText}" Text="Номер телефона"/>
+                            <TextBox Name="RegNumberTel" MaxLength="11"/>
+                            <TextBlock Style="{StaticResource headerText}" Text="Серия паспорта"/>
+                            <TextBox x:Name="RegPassportSeries" MaxLength="4"/>
+                            <TextBlock Style="{StaticResource headerText}" Text="Номер паспорта"/>
+                            <TextBox x:Name="RegPassportNumber" MaxLength="6"/>
+                            <TextBlock Style="{StaticResource headerText}" Text="Почта"/>
+                            <TextBox x:Name="RegEmail"/>
+                            <TextBlock Style="{StaticResource headerText}" Text="Пароль"/>
+                            <Grid >
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="RegVisiblePassword" Grid.Column="0"/>
+                                <PasswordBox x:Name="RegPassword" Grid.Column="0"/>
+                                <Button x:Name="RegShowPassword" 
+                                        Height="30px" HorizontalAlignment="Right" 
+                                        Width="30" Click="ShowPassword_Click"
+                                        Margin="0 0 3 0">
+                                    <TextBlock Text="*" 
+                                               HorizontalAlignment="Center" 
+                                               Height="30px" Width="20" 
+                                               FontSize="28px" 
+                                               TextAlignment="Center"
+                                               Foreground="Black"
+                                               VerticalAlignment="Center"/>
+                                </Button>
+                            </Grid>
+                            <TextBlock Style="{StaticResource headerText}" Text="Логин"/>
+                            <TextBox x:Name="RegLogin"/>
+                            <TextBlock Style="{StaticResource headerText}" Text="Должность"/>
+                            <ComboBox x:Name="PostsComboBox"
+                                      DisplayMemberPath="Title"
+                                      ItemsSource="{Binding Post}"
+                                      TextSearch.TextPath="Title"/>
+                            <TextBlock Style="{StaticResource headerText}" Text="Подразделение"/>
+                            <ComboBox x:Name="DivisionsComboBox"
+                                  DisplayMemberPath="Title"
+                                  ItemsSource="{Binding Division}"
+                                  TextSearch.TextPath="Title"/>
+                            <Button Content="Выбрать фотографию" 
+                                    x:Name="SetPhotoBUtton" 
+                                    Click="SetPhotoBUtton_Click" 
+                                    Margin="0 5 0 0"/>
+                            <Image x:Name="UserImage" Width="150" Margin="0 5 0 0"/>
+                            <Grid Margin="0 30 0 0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="50"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="RegClear" Grid.Column="0" Content="Очистить" Click="RegClear_Click"/>
+                                <Button x:Name="RegSave" Grid.Column="2" Content="Сохранить" Click="RegSave_Click"/>
+                            </Grid>
+                        </StackPanel>
+
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+
+    </Grid>
+</Window>
